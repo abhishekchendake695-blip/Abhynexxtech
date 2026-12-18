@@ -157,7 +157,7 @@ const FaqList = ({ items = faqs }: { items?: typeof faqs }) => (
 );
 
 export function Pricing() {
-  return (<><Seo title="Pricing" description="Fixed scope, fixed price band and milestone billing. Three engagement bands from ₹45,000." />
+  return (<><Seo title="Pricing" description="Fixed scope, fixed price band and milestone billing. Three engagement bands from ₹15,000." />
     <Hero title="Fixed scope, fixed price band, milestone billing" intro="These are indicative starting points. After the discovery call you receive a written scope with a fixed price band, so the number in the quote is the number you pay unless you change the scope." />
     <Page>
       <div className="grid gap-5 md:grid-cols-3">{plans.map((p) => (

@@ -7,7 +7,7 @@ import { Button, Field, ManualSend, Seo, cx } from "../components/ui";
 
 const CATEGORIES = ["Website", "AI / ML", "Android application", "Business software", "Education software", "Other"];
 const SERVICE_TO_CATEGORY: Record<string, string> = { "website-development": "Website", "ai-machine-learning": "AI / ML", "android-app-development": "Android application", "business-software": "Business software", "education-software": "Education software", "ecommerce-development": "Website" };
-const BUDGETS = ["Under ₹1,00,000", "₹1,00,000 – ₹3,00,000", "₹3,00,000 – ₹10,00,000", "Above ₹10,00,000", "Not sure yet"];
+const BUDGETS = ["Under ₹25,000", "₹25,000 – ₹75,000", "₹75,000 – ₹2,00,000", "Above ₹2,00,000", "Not sure yet"];
 const STEPS = ["Your details", "Project type", "Requirements", "Budget & timeline", "Review"];
 const DRAFT = "abhynex-quote-draft";
 
