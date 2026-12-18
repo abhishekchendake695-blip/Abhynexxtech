@@ -1,12 +1,41 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Mail, MapPin, Menu, Moon, Sun, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useTheme } from "../../contexts/AppContext";
 import { services } from "../../data/content";
 import { LinkButton, SITE_EMAIL, ServiceGlyph, WHATSAPP, cx } from "../ui";
 
 const NAV = [["/", "Home"], ["/services", "Services"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/about", "About"], ["/contact", "Contact"]] as const;
+
+/** Abhynex mark: an "A" made of two halves that part and close again, with an arc that circles it without stopping. */
+function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
+  const id = "lg" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  let still = false;
+  try { still = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { /* no matchMedia */ }
+  return (
+    <svg viewBox="0 0 64 64" width={size} height={size} className={className} role="img" aria-label="Abhynex logo">
+      <defs>
+        <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="64" y2="0">
+          <stop offset="0" stopColor="#eab308" /><stop offset=".38" stopColor="#facc15" /><stop offset=".5" stopColor="#fffbd1" /><stop offset=".62" stopColor="#facc15" /><stop offset="1" stopColor="#eab308" />
+          {!still && <animateTransform attributeName="gradientTransform" type="translate" values="-64 0;64 0;64 0" keyTimes="0;0.6;1" dur="4s" repeatCount="indefinite" />}
+        </linearGradient>
+      </defs>
+      <rect x=".75" y=".75" width="62.5" height="62.5" rx="14.5" fill="#0b0b0c" stroke="#facc15" strokeOpacity=".3" strokeWidth="1.5" />
+      <circle cx="32" cy="32" r="27" fill="none" strokeWidth="1.4" stroke="#facc15" strokeOpacity=".25" />
+      <circle cx="32" cy="32" r="27" fill="none" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="46 124" stroke="#facc15">
+        {!still && <animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="5s" repeatCount="indefinite" />}
+      </circle>
+      {/* The A is two halves that slide apart and close again, forever. */}
+      <path fill={`url(#${id})`} d="M32 14 L15.5 49 H22.8 L25.6 42.4 H32 V35.8 H28.2 L32 26.4 Z">
+        {!still && <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-4 3;-4 3;0 0;0 0" keyTimes="0;0.4;0.55;0.7;0.85;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1;0 0 1 1" dur="4s" repeatCount="indefinite" />}
+      </path>
+      <path fill={`url(#${id})`} d="M32 14 L48.5 49 H41.2 L38.4 42.4 H32 V35.8 H35.8 L32 26.4 Z">
+        {!still && <animateTransform attributeName="transform" type="translate" values="0 0;0 0;4 -3;4 -3;0 0;0 0" keyTimes="0;0.4;0.55;0.7;0.85;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1;0 0 1 1" dur="4s" repeatCount="indefinite" />}
+      </path>
+    </svg>
+  );
+}
 
 const WaIcon = () => (
   <svg viewBox="0 0 24 24" className="h-7 w-7" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
@@ -23,7 +52,7 @@ const GmailIcon = () => (
 
 const Logo = () => (
   <Link to="/" className="flex items-center gap-2.5 font-display font-bold" aria-label="Abhynex home">
-    <span className="grid h-9 w-9 place-items-center rounded-xl bg-black text-yellow-400 dark:bg-yellow-400 dark:text-black">A</span>
+    <LogoMark size={38} />
     <span className="text-lg leading-none">Abhynex</span>
   </Link>
 );
@@ -57,14 +86,15 @@ export default function Layout() {
     return () => { document.removeEventListener("keydown", esc); document.removeEventListener("pointerdown", away); };
   }, [open]);
 
+  const showBar = !["/quote", "/contact", "/estimate"].includes(pathname);
   const link = ({ isActive }: { isActive: boolean }) => cx("rounded-lg px-3 py-2 text-sm font-medium", isActive ? "bg-indigo-50 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300" : "muted hover:text-slate-900 dark:hover:text-white");
 
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden">
+    <div className={cx("flex min-h-screen flex-col overflow-x-hidden", showBar && "pb-20 sm:pb-0")}>
       {splash && (
         <div id="splash" className={out ? "out" : ""} aria-hidden>
           <div className="sp-in">
-            <div className="sp-logo"><i className="sp-ring" /><span className="sp-mk">A</span></div>
+            <div className="sp-logo"><LogoMark size={96} /></div>
             <b className="sp-name">{[..."Abhynex"].map((c, i) => <em key={i} style={{ animationDelay: `${0.35 + i * 0.07}s` }}>{c}</em>)}</b>
             <div className="sp-track"><i className="sp-bar" /></div>
             <span className="sp-pct">{pct}%</span>
@@ -93,6 +123,7 @@ export default function Layout() {
                   {services.map((sv) => <NavLink key={sv.slug} to={`/services/${sv.slug}`} className={(p) => cx(link(p), "flex items-center gap-2.5")}><ServiceGlyph name={sv.icon} />{sv.name}</NavLink>)}</div>
                 <div className="flex flex-col gap-0.5"><h4 className="mb-1.5 ml-3 text-[11px] font-semibold tracking-[.14em] text-slate-500">GET STARTED</h4>
                   <NavLink to="/quote" className={link}>Get a free quote</NavLink>
+                  <NavLink to="/estimate" className={link}>Cost calculator</NavLink>
                   <button className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm font-medium muted hover:text-slate-900 dark:hover:text-white" onClick={toggle}>{theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}{theme === "dark" ? "Light theme" : "Dark theme"}</button></div>
               </div>
             </motion.nav>
@@ -104,12 +135,18 @@ export default function Layout() {
         <motion.main id="main" key={pathname} className="flex-1" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}><Outlet /></motion.main>
       </AnimatePresence>
 
-      <div className="fixed bottom-4 right-4 z-40 flex flex-col items-center gap-3">
+      <div className={cx("fixed right-4 z-40 flex flex-col items-center gap-3", showBar ? "bottom-20 sm:bottom-4" : "bottom-4")}>
         <a href={`mailto:${SITE_EMAIL}`} aria-label="Email us on Gmail" title="Email us" className="grid h-12 w-12 place-items-center rounded-full border border-slate-200 bg-white shadow-lg transition hover:scale-105"><GmailIcon /></a>
         {WHATSAPP && (
           <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Abhynex, I would like to discuss a project.")}`} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" className="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] shadow-lg transition hover:scale-105"><WaIcon /></a>
         )}
       </div>
+
+      {showBar && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 p-3 backdrop-blur dark:border-slate-800 dark:bg-slate-900/95 sm:hidden">
+          <LinkButton to="/quote" variant="primary" size="lg" className="w-full">Get a free quote</LinkButton>
+        </div>
+      )}
 
       <footer className="border-t border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-900">
         <div className="container-x grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4">

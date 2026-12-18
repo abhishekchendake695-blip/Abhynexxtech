@@ -2,7 +2,7 @@ import { Check, ChevronDown, ExternalLink, Mail, MapPin, MessageCircle } from "l
 import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useToast } from "../contexts/AppContext";
-import { faqs, plans, process } from "../data/content";
+import { faqs, plans, process, stack, testimonials } from "../data/content";
 import { usePortfolio, useServices } from "../services/api";
 import { sendEnquiry, type Sent } from "../services/submit";
 import { Button, ErrorBox, Field, GALLERY, LinkButton, ManualSend, ProjectThumb, Reveal, SITE_EMAIL, SectionHead, Seo, ServiceIcon, Skeleton, WHATSAPP, cx, inr } from "../components/ui";
@@ -72,11 +72,17 @@ export function Home() {
         </div>
       </section>
       <div className="container-x"><dl className="grid grid-cols-2 gap-6 border-y border-slate-200 py-8 dark:border-slate-800 md:grid-cols-4">{[["6", "Case studies published"], ["6", "Active service lines"], ["12", "Completed projects"], ["9", "Clients served"]].map(([n, l]) => <div key={l}><dd className="font-display text-3xl font-bold">{n}</dd><dt className="text-sm muted">{l}</dt></div>)}</dl></div>
+      <section className="container-x pt-10" aria-label="Technology we use"><p className="text-xs font-semibold tracking-[.14em] muted">BUILT WITH</p>
+        <ul className="mt-3 flex flex-wrap gap-2">{stack.map((t) => <li key={t} className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-sm font-medium dark:border-slate-700 dark:bg-slate-900">{t}</li>)}</ul></section>
       <section className="container-x py-14"><SectionHead title="Six service lines, one engineering standard" intro="Every engagement starts with a written scope. You know what is being built, what it costs and when it ships before work begins." action={<LinkButton to="/services">All services</LinkButton>} /><ServiceGrid /></section>
       <section className="bg-white py-14 dark:bg-slate-900"><div className="container-x"><SectionHead title="A process that removes surprises" />
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{process.map((p, i) => <Reveal key={p.t}><li className="card h-full"><span className="grid h-8 w-8 place-items-center rounded-full bg-indigo-600 text-sm font-bold text-white">{i + 1}</span><h3 className="mt-3 font-semibold">{p.t}</h3><p className="mt-1 text-sm muted">{p.d}</p></li></Reveal>)}</ol></div></section>
-      <section className="container-x py-14"><SectionHead title="Fixed scope, fixed price band" action={<LinkButton to="/pricing">See pricing</LinkButton>} />
+      <section className="container-x py-14"><SectionHead title="Fixed scope, fixed price band" action={<div className="flex flex-wrap gap-2"><LinkButton to="/estimate">Estimate your cost</LinkButton><LinkButton to="/pricing">See pricing</LinkButton></div>} />
         <div className="grid gap-5 md:grid-cols-3">{plans.map((p) => <div key={p.name} className="card"><h3 className="font-semibold">{p.name}</h3><p className="mt-1 font-display text-2xl font-bold">{p.price}</p><p className="mt-2 text-sm muted">{p.desc}</p></div>)}</div></section>
+      {testimonials.length > 0 && (
+        <section className="bg-white py-14 dark:bg-slate-900"><div className="container-x"><SectionHead title="What clients say" />
+          <div className="grid gap-5 md:grid-cols-3">{testimonials.map((t) => <figure key={t.name} className="card h-full"><blockquote className="text-sm">“{t.quote}”</blockquote><figcaption className="mt-4 text-sm"><b>{t.name}</b><span className="block muted">{t.role}</span></figcaption></figure>)}</div></div></section>
+      )}
       <NextStep />
     </>
   );
@@ -195,7 +201,9 @@ export function Contact() {
     } catch (err) { toast((err as Error).message, "error"); } finally { setBusy(false); }
   }
   return (<><Seo title="Contact" description="Tell us about your project or ask a question first." />
-    <Hero title="Talk to us" intro="Tell us about your project, or ask a question first. We reply within one business day." />
+    <Hero title="Talk to us" intro="Tell us about your project, or ask a question first. We reply within one business day.">
+      {WHATSAPP && <a className="btn btn-primary btn-lg mt-6" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Abhynex, I would like a free 15-minute call about my project.")}`} target="_blank" rel="noreferrer"><MessageCircle className="h-5 w-5" />Book a free 15-minute call on WhatsApp</a>}
+    </Hero>
     <Page><div className="grid gap-8 lg:grid-cols-[1fr_340px]">
       {sent ? (sent.mode === "sent" ? <div className="card"><h2 className="text-xl font-semibold">Message sent</h2><p className="mt-2 muted">Your reference is <b>{sent.reference}</b>. We will reply by email.</p></div> : <ManualSend sent={sent} onCopied={() => toast("Message copied", "success")} />) :
         <form onSubmit={submit} className="card space-y-4">

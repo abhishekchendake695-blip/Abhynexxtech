@@ -46,6 +46,13 @@ export const portfolio: PortfolioProject[] = [
     description: "Niki is an Android AI assistant built around a clean chat home, a live voice mode, a study mode with board and university setup, and phone and connection controls. It supports dark and light themes and greets the user in Hindi." },
 ];
 
+export const stack = ["React", "TypeScript", "Node.js", "Kotlin", "Jetpack Compose", "Tailwind CSS", "AI APIs", "Razorpay", "UPI"];
+
+/** Add real client feedback here and a Testimonials section appears on the home page. Leave empty to hide it. */
+export const testimonials: { name: string; role: string; quote: string }[] = [
+  // { name: "Client name", role: "Owner, Company", quote: "What the client said about working with you." },
+];
+
 export const process = [
   { t: "Discovery", d: "A call and a written scope with a fixed price band." },
   { t: "Design", d: "Screens you approve before any code is written." },

@@ -14,6 +14,7 @@ const mk = (n: keyof M) => lazy(() => import("./pages/Marketing").then((m) => ({
 const Home = mk("Home"), About = mk("About"), ServicesPage = mk("ServicesPage"), ServiceDetail = mk("ServiceDetail"), PortfolioPage = mk("PortfolioPage"),
   ProjectDetail = mk("ProjectDetail"), Pricing = mk("Pricing"), Contact = mk("Contact"), Faq = mk("Faq"), Privacy = mk("Privacy"), Terms = mk("Terms"), NotFound = mk("NotFound");
 const Quote = lazy(() => import("./pages/Quote"));
+const Estimate = lazy(() => import("./pages/Estimate"));
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -34,6 +35,7 @@ createRoot(document.getElementById("root")!).render(
               <Route path="privacy" element={<Privacy />} />
               <Route path="terms" element={<Terms />} />
               <Route path="quote" element={<Quote />} />
+              <Route path="estimate" element={<Estimate />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
