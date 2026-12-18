@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { Mail, MapPin, Menu, MessageCircle, Moon, Sun, X } from "lucide-react";
+import { Mail, MapPin, Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useTheme } from "../../contexts/AppContext";
@@ -7,6 +7,19 @@ import { services } from "../../data/content";
 import { LinkButton, SITE_EMAIL, ServiceGlyph, WHATSAPP, cx } from "../ui";
 
 const NAV = [["/", "Home"], ["/services", "Services"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/about", "About"], ["/contact", "Contact"]] as const;
+
+const WaIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-7 w-7" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
+);
+const GmailIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
+    <path fill="#4285F4" d="M1.636 21H5.455V11.73L0 7.64v11.727C0 20.268.732 21 1.636 21Z" />
+    <path fill="#34A853" d="M18.545 21h3.819C23.268 21 24 20.268 24 19.364V7.64l-5.455 4.09Z" />
+    <path fill="#FBBC04" d="M18.545 4.64v7.09L24 7.64V5.457c0-2.023-2.309-3.178-3.927-1.964Z" />
+    <path fill="#EA4335" d="M5.455 11.73V4.64L12 9.548l6.545-4.909v7.09L12 16.64Z" />
+    <path fill="#C5221F" d="M0 5.457V7.64l5.455 4.09V4.64L3.927 3.493C2.309 2.28 0 3.434 0 5.457Z" />
+  </svg>
+);
 
 const Logo = () => (
   <Link to="/" className="flex items-center gap-2.5 font-display font-bold" aria-label="Abhynex home">
@@ -91,9 +104,12 @@ export default function Layout() {
         <motion.main id="main" key={pathname} className="flex-1" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }}><Outlet /></motion.main>
       </AnimatePresence>
 
-      {WHATSAPP && (
-        <a href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" className="fixed bottom-4 left-4 z-40 grid h-12 w-12 place-items-center rounded-full bg-emerald-500 text-white shadow-lg hover:bg-emerald-400"><MessageCircle className="h-6 w-6" /></a>
-      )}
+      <div className="fixed bottom-4 right-4 z-40 flex flex-col items-center gap-3">
+        <a href={`mailto:${SITE_EMAIL}`} aria-label="Email us on Gmail" title="Email us" className="grid h-12 w-12 place-items-center rounded-full border border-slate-200 bg-white shadow-lg transition hover:scale-105"><GmailIcon /></a>
+        {WHATSAPP && (
+          <a href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Abhynex, I would like to discuss a project.")}`} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" className="grid h-14 w-14 place-items-center rounded-full bg-[#25D366] shadow-lg transition hover:scale-105"><WaIcon /></a>
+        )}
+      </div>
 
       <footer className="border-t border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-900">
         <div className="container-x grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
