@@ -7,7 +7,7 @@ export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Bool
 export const inr = (n: number) => `₹${Number(n).toLocaleString("en-IN")}`;
 export const fmtDate = (d?: string | null) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—");
 export const SITE_EMAIL = (import.meta.env.VITE_CONTACT_EMAIL as string | undefined) || "abhishekchendake23@gmail.com";
-export const WHATSAPP = ((import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.trim() || "919623616575");
+export const WHATSAPP = ((import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined)?.trim() || "919011696092");
 
 const VARIANT = { primary: "btn-primary", secondary: "", ghost: "btn-ghost", danger: "btn-danger" };
 const SIZE = { sm: "btn-sm", md: "", lg: "btn-lg" };
