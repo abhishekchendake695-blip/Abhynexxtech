@@ -38,7 +38,7 @@ export default function Estimate() {
 
   return (
     <>
-      <Seo title="Cost calculator" description="Pick a project type and the features you need to see an indicative price range and timeline." />
+      <Seo title="Website and App Cost Calculator" description="Pick a project type and the features you need to see an indicative price range and timeline for your website, app or software." />
       <section className="border-b border-slate-200 bg-gradient-to-b from-indigo-50/70 to-transparent py-14 dark:border-slate-800 dark:from-indigo-950/30">
         <div className="container-x"><h1 className="max-w-3xl text-3xl font-bold sm:text-5xl">What will your project cost?</h1>
           <p className="mt-4 max-w-2xl text-lg muted">Choose the project type and the features you need. You get an indicative range straight away. The exact price comes in writing after a short call.</p></div>

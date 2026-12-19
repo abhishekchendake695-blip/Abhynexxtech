@@ -95,14 +95,33 @@ const setMeta = (name: string, content: string, prop = false) => {
   if (!el) { el = document.createElement("meta"); el.setAttribute(k, name); document.head.appendChild(el); }
   el.content = content;
 };
-/** Page-specific title, description and Open Graph tags. */
-export function Seo({ title, description }: { title: string; description: string }) {
+const setLink = (rel: string, href: string) => {
+  let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
+  if (!el) { el = document.createElement("link"); el.rel = rel; document.head.appendChild(el); }
+  el.href = href;
+};
+const clip = (t: string, n = 158) => (t.length <= n ? t : t.slice(0, n - 1).replace(/\s+\S*$/, "") + "…");
+/** Page-specific title, description, canonical link, social tags and optional structured data. */
+export function Seo({ title, description, noindex, jsonLd }: { title: string; description: string; noindex?: boolean; jsonLd?: object }) {
+  const ld = jsonLd ? JSON.stringify(jsonLd) : "";
   useEffect(() => {
-    const full = `${title} | Abhynex`;
+    const full = `${title} | Abhynex`, desc = clip(description);
+    const root = import.meta.env.BASE_URL;
+    const here = location.pathname;
+    const url = location.origin + (here === root || here + "/" === root ? root : here.replace(/\/$/, ""));
+    const image = location.origin + import.meta.env.BASE_URL + "og-image.png";
     document.title = full;
-    setMeta("description", description);
-    setMeta("og:title", full, true); setMeta("og:description", description, true); setMeta("og:url", location.href, true);
-  }, [title, description]);
+    setMeta("description", desc);
+    setMeta("robots", noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+    setLink("canonical", url);
+    setMeta("og:title", full, true); setMeta("og:description", desc, true); setMeta("og:url", url, true); setMeta("og:image", image, true);
+    setMeta("twitter:title", full); setMeta("twitter:description", desc); setMeta("twitter:image", image);
+  }, [title, description, noindex]);
+  useEffect(() => {
+    if (!ld) return;
+    const el = document.createElement("script"); el.type = "application/ld+json"; el.text = ld; document.head.appendChild(el);
+    return () => el.remove();
+  }, [ld]);
   return null;
 }
 

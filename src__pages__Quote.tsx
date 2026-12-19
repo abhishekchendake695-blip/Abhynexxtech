@@ -73,7 +73,7 @@ export default function Quote() {
   }
 
   if (done) return (
-    <div className="container-x max-w-xl py-20 text-center"><Seo title="Request ready" description="Your project request is ready to send." />
+    <div className="container-x max-w-xl py-20 text-center"><Seo title="Request ready" description="Your project request is ready to send." noindex />
       <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-500" aria-hidden />
       <h1 className="mt-4 text-3xl font-bold">{done.mode === "sent" ? "Request received" : "Almost done"}</h1>
       {done.mode === "sent" ? <>

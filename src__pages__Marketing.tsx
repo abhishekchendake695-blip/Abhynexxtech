@@ -52,7 +52,7 @@ const NextStep = () => (
 export function Home() {
   return (
     <>
-      <Seo title="Software that runs the business" description="Websites, AI products, Android apps and business software with fixed scope, written estimates and milestone billing." />
+      <Seo title="Website, Android App and AI Software Development" description="Abhynex builds websites, Android apps, AI products and business software in India. Fixed scope, written estimates, milestone billing. Get a free quote." />
       <section className="bg-[radial-gradient(60%_50%_at_70%_0%,rgba(250,204,21,.18),transparent)] py-16 sm:py-24">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
           <div>
@@ -89,7 +89,7 @@ export function Home() {
 }
 
 export function ServicesPage() {
-  return (<><Seo title="Services" description="Websites, AI and machine learning, Android apps, business software, education software and e-commerce." />
+  return (<><Seo title="Web, App, AI and Business Software Services" description="Website development, Android apps, AI and machine learning, business software, education software and e-commerce, built to a fixed scope and price band." />
     <Hero title="Engineering services with a written scope and a fixed price band" intro="Each service is delivered by the same small team, with the same standards: typed code, migrations, server-side authorization and a handover you can maintain.">
       <div className="mt-6 flex gap-3"><LinkButton to="/quote" variant="primary">Request a quote</LinkButton><LinkButton to="/pricing">See pricing</LinkButton></div></Hero>
     <Page><ServiceGrid cols="lg:grid-cols-2" /></Page></>);
@@ -132,7 +132,7 @@ export function PortfolioPage() {
   const [cat, setCat] = useState("");
   const cats = [...new Set((data ?? []).map((p) => p.category))];
   const shown = (data ?? []).filter((p) => !cat || p.category === cat);
-  return (<><Seo title="Portfolio" description="Case studies with the problem, the build decisions and the outcome." />
+  return (<><Seo title="Portfolio: Software Case Studies" description="Case studies of websites, Android apps, AI assistants and business software we built: the problem, the build decisions and the outcome." />
     <Hero title="Case studies, not screenshots" intro="Each project below includes the problem, the build decisions and the outcome. Where a client agreed, we link the live product and the repository." />
     <Page>
       {error && <ErrorBox message={error} onRetry={reload} />}
@@ -163,7 +163,7 @@ const FaqList = ({ items = faqs }: { items?: typeof faqs }) => (
 );
 
 export function Pricing() {
-  return (<><Seo title="Pricing" description="Fixed scope, fixed price band and milestone billing. Three engagement bands from ₹15,000." />
+  return (<><Seo title="Software Development Pricing in India" description="Clear starting prices: websites from ₹15,000, plus apps and business software. Fixed scope, fixed price band and milestone billing." />
     <Hero title="Fixed scope, fixed price band, milestone billing" intro="These are indicative starting points. After the discovery call you receive a written scope with a fixed price band, so the number in the quote is the number you pay unless you change the scope." />
     <Page>
       <div className="grid gap-5 md:grid-cols-3">{plans.map((p) => (
@@ -179,9 +179,9 @@ export function Pricing() {
     </Page></>);
 }
 
-export const Faq = () => (<><Seo title="FAQ" description="Answers about timelines, pricing, ownership and how we work." /><Hero title="Frequently asked questions" intro="Can’t find your answer? Send us a message and we will reply within one business day." /><Page><div className="max-w-3xl"><FaqList /></div></Page></>);
+export const Faq = () => (<><Seo title="FAQ: Timelines, Pricing and Ownership" description="Answers about project timelines, pricing, code ownership, support and how Abhynex works with clients." jsonLd={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} /><Hero title="Frequently asked questions" intro="Can’t find your answer? Send us a message and we will reply within one business day." /><Page><div className="max-w-3xl"><FaqList /></div></Page></>);
 
-export const About = () => (<><Seo title="About us" description="A small software engineering studio with senior engineers only." />
+export const About = () => (<><Seo title="About Abhynex" description="Abhynex is a small software engineering studio with senior engineers only. Fixed scope, written estimates and code that stays in your name." />
   <Hero title="A small studio with senior engineers only" intro="Abhynex is a software engineering studio building production-grade websites, AI products, Android apps and business systems for clients in India and worldwide." />
   <Page><div className="grid gap-5 md:grid-cols-3">{[["Written scope", "Every project starts with a written scope and a fixed price band."], ["Milestone billing", "You pay for delivered milestones, each confirmed in writing."], ["You own it", "Code, repository and database are handed over in your name."]].map(([a, b]) => <div key={a} className="card"><h2 className="font-semibold">{a}</h2><p className="mt-1 text-sm muted">{b}</p></div>)}</div></Page><NextStep /></>);
 
@@ -200,7 +200,7 @@ export function Contact() {
       if (r.mode === "sent") toast("Message sent. We reply within one business day.", "success");
     } catch (err) { toast((err as Error).message, "error"); } finally { setBusy(false); }
   }
-  return (<><Seo title="Contact" description="Tell us about your project or ask a question first." />
+  return (<><Seo title="Contact Abhynex" description="Tell us about your project or ask a question first. Message Abhynex on WhatsApp or email and get a reply within one business day." />
     <Hero title="Talk to us" intro="Tell us about your project, or ask a question first. We reply within one business day.">
       {WHATSAPP && <a className="btn btn-primary btn-lg mt-6" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Abhynex, I would like a free 15-minute call about my project.")}`} target="_blank" rel="noreferrer"><MessageCircle className="h-5 w-5" />Book a free 15-minute call on WhatsApp</a>}
     </Hero>
@@ -230,4 +230,4 @@ export const Terms = () => (<Legal title="Terms & conditions">
   <p><b>Confidentiality.</b> We keep your project information confidential.</p>
   <p><b>Liability.</b> Our liability is limited to the fees paid for the affected work.</p></Legal>);
 
-export const NotFound = () => (<><Seo title="Page not found" description="This page does not exist." /><div className="container-x py-24 text-center"><p className="font-display text-6xl font-bold text-indigo-600">404</p><h1 className="mt-3 text-2xl font-bold">We could not find that page</h1><p className="mt-2 muted">It may have moved, or the link is wrong.</p><LinkButton to="/" variant="primary" className="mt-6">Back to home</LinkButton></div></>);
+export const NotFound = () => (<><Seo title="Page not found" description="This page does not exist." noindex /><div className="container-x py-24 text-center"><p className="font-display text-6xl font-bold text-indigo-600">404</p><h1 className="mt-3 text-2xl font-bold">We could not find that page</h1><p className="mt-2 muted">It may have moved, or the link is wrong.</p><LinkButton to="/" variant="primary" className="mt-6">Back to home</LinkButton></div></>);
