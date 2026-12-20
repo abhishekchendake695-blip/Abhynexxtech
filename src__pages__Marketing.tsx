@@ -52,7 +52,7 @@ const NextStep = () => (
 export function Home() {
   return (
     <>
-      <Seo title="Website, Android App and AI Software Development" description="Abhynex builds websites, Android apps, AI products and business software in India. Fixed scope, written estimates, milestone billing. Get a free quote." />
+      <Seo title="Abhynex Tech | Website, App and AI Software Development" description="Abhynex builds websites, Android apps, AI products and business software in India. Fixed scope, written estimates, milestone billing. Get a free quote." />
       <section className="bg-[radial-gradient(60%_50%_at_70%_0%,rgba(250,204,21,.18),transparent)] py-16 sm:py-24">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
           <div>
@@ -163,7 +163,7 @@ const FaqList = ({ items = faqs }: { items?: typeof faqs }) => (
 );
 
 export function Pricing() {
-  return (<><Seo title="Software Development Pricing in India" description="Clear starting prices: websites from ₹15,000, plus apps and business software. Fixed scope, fixed price band and milestone billing." />
+  return (<><Seo title="Software Development Pricing in India" description="Clear starting prices: websites from ₹9,999, plus apps and business software. Fixed scope, fixed price band and milestone billing." />
     <Hero title="Fixed scope, fixed price band, milestone billing" intro="These are indicative starting points. After the discovery call you receive a written scope with a fixed price band, so the number in the quote is the number you pay unless you change the scope." />
     <Page>
       <div className="grid gap-5 md:grid-cols-3">{plans.map((p) => (
@@ -181,8 +181,8 @@ export function Pricing() {
 
 export const Faq = () => (<><Seo title="FAQ: Timelines, Pricing and Ownership" description="Answers about project timelines, pricing, code ownership, support and how Abhynex works with clients." jsonLd={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} /><Hero title="Frequently asked questions" intro="Can’t find your answer? Send us a message and we will reply within one business day." /><Page><div className="max-w-3xl"><FaqList /></div></Page></>);
 
-export const About = () => (<><Seo title="About Abhynex" description="Abhynex is a small software engineering studio with senior engineers only. Fixed scope, written estimates and code that stays in your name." />
-  <Hero title="A small studio with senior engineers only" intro="Abhynex is a software engineering studio building production-grade websites, AI products, Android apps and business systems for clients in India and worldwide." />
+export const About = () => (<><Seo title="About Us" description="Abhynex is a small software engineering studio with senior engineers only. Fixed scope, written estimates and code that stays in your name." />
+  <Hero title="A small studio with senior engineers only" intro="Abhynex Tech (also written Abhynexx Tech) is a software engineering studio based in Solapur, Maharashtra. We build production-grade websites, AI products, Android apps and business systems for clients in India and worldwide." />
   <Page><div className="grid gap-5 md:grid-cols-3">{[["Written scope", "Every project starts with a written scope and a fixed price band."], ["Milestone billing", "You pay for delivered milestones, each confirmed in writing."], ["You own it", "Code, repository and database are handed over in your name."]].map(([a, b]) => <div key={a} className="card"><h2 className="font-semibold">{a}</h2><p className="mt-1 text-sm muted">{b}</p></div>)}</div></Page><NextStep /></>);
 
 export function Contact() {
@@ -200,7 +200,7 @@ export function Contact() {
       if (r.mode === "sent") toast("Message sent. We reply within one business day.", "success");
     } catch (err) { toast((err as Error).message, "error"); } finally { setBusy(false); }
   }
-  return (<><Seo title="Contact Abhynex" description="Tell us about your project or ask a question first. Message Abhynex on WhatsApp or email and get a reply within one business day." />
+  return (<><Seo title="Contact Us" description="Tell us about your project or ask a question first. Message Abhynex on WhatsApp or email and get a reply within one business day." />
     <Hero title="Talk to us" intro="Tell us about your project, or ask a question first. We reply within one business day.">
       {WHATSAPP && <a className="btn btn-primary btn-lg mt-6" href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent("Hi Abhynex, I would like a free 15-minute call about my project.")}`} target="_blank" rel="noreferrer"><MessageCircle className="h-5 w-5" />Book a free 15-minute call on WhatsApp</a>}
     </Hero>
@@ -211,7 +211,7 @@ export function Contact() {
           <Field label="Message" required><textarea className="input" name="message" rows={6} required minLength={10} maxLength={3000} /></Field>
           <input name="company_website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden /><Button type="submit" variant="primary" loading={busy}>Send message</Button>
         </form>}
-      <div className="card space-y-4 text-sm"><a className="flex gap-2 hover:underline" href={`mailto:${SITE_EMAIL}`}><Mail className="h-4 w-4" />{SITE_EMAIL}</a><p className="flex gap-2"><MapPin className="h-4 w-4" />Remote-first · India</p>
+      <div className="card space-y-4 text-sm"><a className="flex gap-2 hover:underline" href={`mailto:${SITE_EMAIL}`}><Mail className="h-4 w-4" />{SITE_EMAIL}</a><p className="flex gap-2"><MapPin className="h-4 w-4" />Solapur, Maharashtra · Remote-first</p>
         {WHATSAPP && <a className="flex gap-2 hover:underline" href={`https://wa.me/${WHATSAPP}`} target="_blank" rel="noreferrer"><MessageCircle className="h-4 w-4" />Chat on WhatsApp</a>}</div>
     </div></Page></>);
 }

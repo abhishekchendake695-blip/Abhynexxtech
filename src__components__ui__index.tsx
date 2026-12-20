@@ -105,7 +105,7 @@ const clip = (t: string, n = 158) => (t.length <= n ? t : t.slice(0, n - 1).repl
 export function Seo({ title, description, noindex, jsonLd }: { title: string; description: string; noindex?: boolean; jsonLd?: object }) {
   const ld = jsonLd ? JSON.stringify(jsonLd) : "";
   useEffect(() => {
-    const full = `${title} | Abhynex`, desc = clip(description);
+    const full = title.startsWith("Abhynex") ? title : `${title} | Abhynex Tech`, desc = clip(description);
     const root = import.meta.env.BASE_URL;
     const here = location.pathname;
     const url = location.origin + (here === root || here + "/" === root ? root : here.replace(/\/$/, ""));

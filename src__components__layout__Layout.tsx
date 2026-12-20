@@ -4,9 +4,10 @@ import { useEffect, useId, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useTheme } from "../../contexts/AppContext";
 import { services } from "../../data/content";
+import { places } from "../../data/seo";
 import { LinkButton, SITE_EMAIL, ServiceGlyph, WHATSAPP, cx } from "../ui";
 
-const NAV = [["/", "Home"], ["/services", "Services"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/about", "About"], ["/contact", "Contact"]] as const;
+const NAV = [["/", "Home"], ["/services", "Services"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/blog", "Blog"], ["/about", "About"], ["/contact", "Contact"]] as const;
 
 /** Abhynex mark: an "A" made of two halves that part and close again, with an arc that circles it without stopping. */
 function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
@@ -149,10 +150,11 @@ export default function Layout() {
       )}
 
       <footer className="border-t border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-900">
-        <div className="container-x grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container-x grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-5">
           <div className="space-y-3"><Logo /><p className="muted">A software engineering studio building production-grade websites, AI products, Android apps and business systems for clients in India and worldwide.</p>
-            <a className="flex items-center gap-2 break-all muted hover:underline" href={`mailto:${SITE_EMAIL}`}><Mail className="h-4 w-4" />{SITE_EMAIL}</a><p className="flex items-center gap-2 muted"><MapPin className="h-4 w-4" />Remote-first · India</p></div>
-          <FooterCol title="Company" links={[["/about", "About us"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/contact", "Contact"], ["/faq", "FAQ"]]} />
+            <a className="flex items-center gap-2 break-all muted hover:underline" href={`mailto:${SITE_EMAIL}`}><Mail className="h-4 w-4" />{SITE_EMAIL}</a><p className="flex items-center gap-2 muted"><MapPin className="h-4 w-4" />Solapur, Maharashtra · Remote-first</p></div>
+          <FooterCol title="Company" links={[["/about", "About us"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/blog", "Blog"], ["/contact", "Contact"], ["/faq", "FAQ"]]} />
+          <FooterCol title="In Solapur" links={places.map((p) => [`/solapur/${p.slug}`, p.title] as [string, string])} />
           <FooterCol title="Services" links={services.map((s) => [`/services/${s.slug}`, s.name] as [string, string])} />
           <FooterCol title="More" links={[["/privacy", "Privacy policy"], ["/terms", "Terms & conditions"], ["/quote", "Get a free quote"]]} />
         </div>

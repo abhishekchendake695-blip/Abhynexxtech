@@ -4,15 +4,15 @@ import { services } from "../data/content";
 import { LinkButton, Seo, WHATSAPP, cx, inr } from "../components/ui";
 
 const ADDONS = [
-  { id: "pages", label: "Extra pages or screens (up to 5 more)", price: 5000 },
-  { id: "login", label: "User accounts and login", price: 10000 },
-  { id: "admin", label: "Admin panel", price: 15000 },
-  { id: "pay", label: "Online payments (UPI, Razorpay)", price: 8000 },
-  { id: "notify", label: "WhatsApp, SMS or email alerts", price: 6000 },
-  { id: "lang", label: "Two languages (English + Marathi or Hindi)", price: 6000 },
-  { id: "ai", label: "AI feature (chat, search or automation)", price: 25000 },
-  { id: "seo", label: "SEO setup and analytics", price: 4000 },
-  { id: "support", label: "3 months of support after launch", price: 5000 },
+  { id: "pages", label: "Extra pages or screens (up to 5 more)", price: 3000 },
+  { id: "login", label: "User accounts and login", price: 6000 },
+  { id: "admin", label: "Admin panel", price: 9000 },
+  { id: "pay", label: "Online payments (UPI, Razorpay)", price: 5000 },
+  { id: "notify", label: "WhatsApp, SMS or email alerts", price: 4000 },
+  { id: "lang", label: "Two languages (English + Marathi or Hindi)", price: 4000 },
+  { id: "ai", label: "AI feature (chat, search or automation)", price: 15000 },
+  { id: "seo", label: "SEO setup and analytics", price: 3000 },
+  { id: "support", label: "3 months of support after launch", price: 3000 },
 ] as const;
 
 const BASE_WEEKS: Record<string, number> = {

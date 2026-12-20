@@ -2,22 +2,22 @@ import type { PortfolioProject, Service } from "../types";
 
 /** Default content. When Supabase is configured and populated, the same shapes are loaded from the database instead. */
 export const services: Service[] = [
-  { slug: "website-development", name: "Website Development", icon: "Globe", starting_price: 15000, summary: "Fast, accessible websites that turn visitors into enquiries.",
+  { slug: "website-development", name: "Website Development", icon: "Globe", starting_price: 9999, summary: "Fast, accessible websites that turn visitors into enquiries.",
     description: "We build websites that load fast, rank well and are easy for your team to update.",
     features: ["Business and corporate websites", "E-commerce storefronts", "Portfolio and personal sites", "High-conversion landing pages", "Booking platforms", "Educational portals"] },
-  { slug: "ai-machine-learning", name: "AI & Machine Learning", icon: "Brain", starting_price: 60000, summary: "AI features that solve a real workflow, not a demo.",
+  { slug: "ai-machine-learning", name: "AI & Machine Learning", icon: "Brain", starting_price: 29999, summary: "AI features that solve a real workflow, not a demo.",
     description: "We build AI into products where it earns its place.",
     features: ["Support chatbots", "AI assistants", "Recommendation engines", "Predictive analytics", "Document automation", "AI-powered applications"] },
-  { slug: "android-app-development", name: "Android App Development", icon: "Smartphone", starting_price: 75000, summary: "Kotlin apps built for real devices and poor networks.",
+  { slug: "android-app-development", name: "Android App Development", icon: "Smartphone", starting_price: 39999, summary: "Kotlin apps built for real devices and poor networks.",
     description: "Native Android apps that keep working when the network does not.",
     features: ["Kotlin applications", "Jetpack Compose", "Offline-first sync", "Push notifications", "Play Store releases"] },
-  { slug: "business-software", name: "Business Software", icon: "Building2", starting_price: 100000, summary: "Custom CRM, ERP and billing systems that replace spreadsheets.",
+  { slug: "business-software", name: "Business Software", icon: "Building2", starting_price: 49999, summary: "Custom CRM, ERP and billing systems that replace spreadsheets.",
     description: "Internal systems shaped around how your team actually works.",
     features: ["CRM systems", "ERP solutions", "Inventory management", "Hospital management", "Billing systems", "Custom dashboards"] },
-  { slug: "education-software", name: "Education Software", icon: "GraduationCap", starting_price: 80000, summary: "Admissions, attendance, fees and results in one place.",
+  { slug: "education-software", name: "Education Software", icon: "GraduationCap", starting_price: 44999, summary: "Admissions, attendance, fees and results in one place.",
     description: "One system for institutes, coaching centres and schools.",
     features: ["Admissions pipeline", "Attendance", "Fee collection", "Result publishing", "School management"] },
-  { slug: "ecommerce-development", name: "E-commerce Development", icon: "ShoppingCart", starting_price: 50000, summary: "Storefronts built for Indian payments, logistics and returns.",
+  { slug: "ecommerce-development", name: "E-commerce Development", icon: "ShoppingCart", starting_price: 24999, summary: "Storefronts built for Indian payments, logistics and returns.",
     description: "Stores that handle Indian payments, GST and shipping properly.",
     features: ["Catalogue and checkout", "Razorpay and UPI", "GST invoices", "Shipping integrations"] },
 ];
@@ -61,9 +61,9 @@ export const process = [
 ];
 
 export const plans = [
-  { name: "Launch", price: "₹15,000", note: "starting from", desc: "A fast, credible web presence with the essentials done properly.", cta: "Start a website project", to: "/quote?service=website-development",
+  { name: "Launch", price: "₹9,999", note: "starting from", desc: "A fast, credible web presence with the essentials done properly.", cta: "Start a website project", to: "/quote?service=website-development",
     features: ["Up to 6 pages, custom design", "Mobile-first responsive build", "Contact and enquiry forms with email alerts", "Basic on-page SEO and analytics", "Deployment and 30 days of fixes"] },
-  { name: "Product", price: "₹75,000", note: "starting from", desc: "A real application: accounts, data, dashboards and payments.", cta: "Discuss your product", to: "/quote", hot: true,
+  { name: "Product", price: "₹39,999", note: "starting from", desc: "A real application: accounts, data, dashboards and payments.", cta: "Discuss your product", to: "/quote", hot: true,
     features: ["Custom application with database and API", "Authentication, roles and permissions", "Admin dashboard and reporting", "Payment gateway integration", "Staging environment and CI deploy", "90 days of post-launch support"] },
   { name: "Platform", price: "On request", note: "scoped per engagement", desc: "Multi-module systems, AI features and long-running partnerships.", cta: "Book a technical call", to: "/contact",
     features: ["Multi-tenant architecture and integrations", "AI/ML features and data pipelines", "Dedicated sprint team", "Security review and load testing", "SLA-backed support retainer"] },
