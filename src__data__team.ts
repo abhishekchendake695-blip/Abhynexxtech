@@ -57,17 +57,19 @@ export const team: Member[] = [
   {
     slug: "adeeti",
     name: "Adeeti Borate",
-    role: "Web developer, IT student",
+    role: "Python developer, aspiring data scientist",
     place: "Pandharpur, Maharashtra",
     photo: "team/adeeti.jpg",
     summary:
-      "Second-year Diploma student in Information Technology with a foundation in C, C++, Python, Java and web development. Completed a Python virtual internship and built an event-management website. Quick learner who enjoys problem-solving and teamwork.",
+      "Final-year Information Technology Engineering student, Python developer and aspiring data scientist. Works with Django, Java, MySQL and data analytics, and enjoys building innovative solutions, learning new technologies and working with creative teams.",
     links: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/adeeti-borate-043267379" }],
     skills: [
-      { group: "Languages", items: ["C", "C++", "Python (basic)", "Java"] },
-      { group: "Web", items: ["HTML", "CSS", "Bootstrap", "JavaScript (basic)"] },
-      { group: "Tools", items: ["VS Code", "MySQL", "XAMPP", "Git (basic)", "Android (basic)", "Excel", "PowerPoint"] },
-      { group: "Concepts", items: ["DBMS (basic)", "Networking fundamentals"] },
+      { group: "Programming", items: ["Python", "Java", "SQL", "C", "C++"] },
+      { group: "Web", items: ["HTML", "CSS", "JavaScript", "Bootstrap", "Django", "Flask"] },
+      { group: "Database", items: ["MySQL"] },
+      { group: "Data science and analytics", items: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Data cleaning", "Exploratory data analysis", "Data visualization"] },
+      { group: "Tools", items: ["Jupyter Notebook", "Google Colab", "VS Code", "Git", "GitHub", "MySQL Workbench"] },
+      { group: "Other", items: ["Problem solving", "Debugging", "Analytical thinking", "Team collaboration", "Continuous learning"] },
     ],
     sections: [
       {
@@ -75,8 +77,12 @@ export const team: Member[] = [
         items: ["Event Management Website: a responsive site in HTML, CSS and Bootstrap with separate pages for weddings, birthdays and baby showers, light animations and a clean layout."],
       },
       {
-        title: "Internship",
-        items: ["Python Virtual Internship, Uptricks Services Pvt. Ltd., Nov 2025 to Jan 2026: loops, functions, debugging and problem-solving."],
+        title: "Internships",
+        items: [
+          "Data Science internship (6 months, ongoing), Pandharpur: data analysis, data visualization and real-world problem-solving.",
+          "3-month internship at Sagveek Technologies, Pune: Python programming, data handling and development tools.",
+          "Python Virtual Internship, Uptricks Services Pvt. Ltd., Nov 2025 to Jan 2026: loops, functions, debugging and problem-solving.",
+        ],
       },
       {
         title: "Certifications",
@@ -84,7 +90,7 @@ export const team: Member[] = [
       },
       {
         title: "Education",
-        items: ["Diploma in Information Technology (2024 to 2027), SVERI College of Engineering (Polytechnic), Pandharpur. Second year, 86.35 in the last semester."],
+        items: ["Information Technology, SVERI College of Engineering (Polytechnic), Pandharpur."],
       },
       { title: "Languages", items: ["English", "Hindi", "Marathi"] },
     ],
