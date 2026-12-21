@@ -15,7 +15,7 @@ export const team: Member[] = [
       "Software and AI application developer with hands-on project work in Android development, Python, AI and API integration, and web technologies. Builds useful digital products, explores AI-powered applications and keeps improving through self-learning.",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/in/abhishek-chendake-4b24a1438" },
-      { label: "Portfolio", href: "https://abhishekchendake695-blip.github.io/Abhi-portfolio" },
+      { label: "Portfolio", href: "https://abhishekchendake695-blip.github.io/Abhi-portfolio-/" },
     ],
     skills: [
       { group: "Android", items: ["Kotlin", "Jetpack Compose"] },
