@@ -7,7 +7,7 @@ import { services } from "../../data/content";
 import { places } from "../../data/seo";
 import { LinkButton, SITE_EMAIL, ServiceGlyph, WHATSAPP, cx } from "../ui";
 
-const NAV = [["/", "Home"], ["/services", "Services"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/blog", "Blog"], ["/about", "About"], ["/contact", "Contact"]] as const;
+const NAV = [["/", "Home"], ["/services", "Services"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/blog", "Blog"], ["/about", "About"], ["/team", "Team"], ["/contact", "Contact"]] as const;
 
 /** Abhynex mark: an "A" made of two halves that part and close again, with an arc that circles it without stopping. */
 function LogoMark({ size = 36, className }: { size?: number; className?: string }) {

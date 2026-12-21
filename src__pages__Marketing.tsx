@@ -3,6 +3,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useToast } from "../contexts/AppContext";
 import { faqs, plans, process, stack, testimonials } from "../data/content";
+import { team } from "../data/team";
 import { usePortfolio, useServices } from "../services/api";
 import { sendEnquiry, type Sent } from "../services/submit";
 import { Button, ErrorBox, Field, GALLERY, LinkButton, ManualSend, ProjectThumb, Reveal, SITE_EMAIL, SectionHead, Seo, ServiceIcon, Skeleton, WHATSAPP, cx, inr } from "../components/ui";
@@ -77,6 +78,10 @@ export function Home() {
       <section className="container-x py-14"><SectionHead title="Six service lines, one engineering standard" intro="Every engagement starts with a written scope. You know what is being built, what it costs and when it ships before work begins." action={<LinkButton to="/services">All services</LinkButton>} /><ServiceGrid /></section>
       <section className="bg-white py-14 dark:bg-slate-900"><div className="container-x"><SectionHead title="A process that removes surprises" />
         <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{process.map((p, i) => <Reveal key={p.t}><li className="card h-full"><span className="grid h-8 w-8 place-items-center rounded-full bg-indigo-600 text-sm font-bold text-white">{i + 1}</span><h3 className="mt-3 font-semibold">{p.t}</h3><p className="mt-1 text-sm muted">{p.d}</p></li></Reveal>)}</ol></div></section>
+      <section className="container-x py-14" aria-label="Our team"><SectionHead title="Meet the team" intro="The people who will build your project." action={<LinkButton to="/team">Full profiles</LinkButton>} />
+        <div className="grid gap-5 sm:grid-cols-2">{team.map((m) => <Link key={m.slug} to={`/team#${m.slug}`} className="card flex items-center gap-5 transition hover:-translate-y-0.5">
+          <img src={`${import.meta.env.BASE_URL}${m.photo}`} alt={`${m.name}, ${m.role}`} width={96} height={96} loading="lazy" className="h-24 w-24 shrink-0 rounded-xl object-cover" />
+          <div className="min-w-0"><h3 className="font-semibold">{m.name}</h3><p className="text-sm text-indigo-600 dark:text-indigo-400">{m.role}</p><p className="mt-1 text-xs muted">{m.place}</p></div></Link>)}</div></section>
       <section className="container-x py-14"><SectionHead title="Fixed scope, fixed price band" action={<div className="flex flex-wrap gap-2"><LinkButton to="/estimate">Estimate your cost</LinkButton><LinkButton to="/pricing">See pricing</LinkButton></div>} />
         <div className="grid gap-5 md:grid-cols-3">{plans.map((p) => <div key={p.name} className="card"><h3 className="font-semibold">{p.name}</h3><p className="mt-1 font-display text-2xl font-bold">{p.price}</p><p className="mt-2 text-sm muted">{p.desc}</p></div>)}</div></section>
       {testimonials.length > 0 && (

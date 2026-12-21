@@ -18,10 +18,12 @@ export const team: Member[] = [
       { label: "Portfolio", href: "https://abhishekchendake695-blip.github.io/Abhi-portfolio" },
     ],
     skills: [
-      { group: "Languages", items: ["Python", "Kotlin", "JavaScript", "Java"] },
-      { group: "Android", items: ["Android development", "Jetpack Compose"] },
-      { group: "Frameworks", items: ["Django", "NumPy"] },
-      { group: "Concepts and tools", items: ["REST APIs", "AI and API integration", "Jupyter Notebook"] },
+      { group: "Android", items: ["Kotlin", "Jetpack Compose"] },
+      { group: "AI and voice", items: ["AI and API integration", "Voice assistants", "Multilingual"] },
+      { group: "Web", items: ["React", "TypeScript", "Tailwind", "Vite"] },
+      { group: "Backend", items: ["Python", "Django", "FastAPI", "REST APIs"] },
+      { group: "Data", items: ["SQL", "Power BI"] },
+      { group: "Tools", items: ["Claude Code", "GitHub", "Vercel", "Jupyter", "Google Search Console"] },
     ],
     sections: [
       {
