@@ -18,12 +18,14 @@ export const team: Member[] = [
       { label: "Portfolio", href: "https://abhishekchendake695-blip.github.io/Abhi-portfolio-/" },
     ],
     skills: [
-      { group: "Android", items: ["Kotlin", "Jetpack Compose"] },
-      { group: "AI and voice", items: ["AI and API integration", "Voice assistants", "Multilingual"] },
+      { group: "Android", items: ["Kotlin", "Jetpack Compose", "Android Studio", "Room"] },
+      { group: "AI and voice", items: ["AI and API integration", "Voice assistants", "Multilingual", "Claude API", "OpenAI API", "Gemini API", "LangChain", "Hugging Face", "Prompt engineering", "AI agents", "Speech-to-Text", "Text-to-Speech"] },
       { group: "Web", items: ["React", "TypeScript", "Tailwind", "Vite"] },
-      { group: "Backend", items: ["Python", "Django", "FastAPI", "REST APIs"] },
-      { group: "Data", items: ["SQL", "Power BI"] },
-      { group: "Tools", items: ["Claude Code", "GitHub", "Vercel", "Jupyter", "Google Search Console"] },
+      { group: "Backend", items: ["Python", "Django", "FastAPI", "REST APIs", "Postman"] },
+      { group: "Data", items: ["SQL", "PostgreSQL", "MySQL", "SQLite", "Redis", "Firebase", "Supabase", "Power BI", "Excel", "Google Analytics"] },
+      { group: "Cloud and DevOps", items: ["Git", "GitHub", "GitHub Actions", "Docker", "Linux", "Vercel", "Netlify", "Render", "Google Cloud", "Cloudflare"] },
+      { group: "Design", items: ["Figma", "Canva"] },
+      { group: "Tools", items: ["Claude Code", "VS Code", "Jupyter", "Google Search Console", "Google Business Profile"] },
     ],
     sections: [
       {
@@ -49,7 +51,7 @@ export const team: Member[] = [
         title: "Published books",
         items: ["The Ocean of Thoughts (Marathi)", "The Search for the Unknown (Marathi)", "The Better Version of You (English)"],
       },
-      { title: "Languages", items: ["Marathi", "Hindi", "English", "Kannada", "Spanish"] },
+      { title: "Languages", items: ["Marathi", "Hindi", "English", "Spanish"] },
     ],
   },
   {
