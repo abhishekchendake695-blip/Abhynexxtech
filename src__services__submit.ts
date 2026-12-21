@@ -1,7 +1,7 @@
 import { SITE_EMAIL, WHATSAPP } from "../components/ui";
 
 /** Optional: a form endpoint such as Formspree. When set, forms are POSTed as JSON and no email app is needed. */
-const ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim();
+const ENDPOINT = (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim() || "https://formspree.io/f/mvkrwwad";
 
 export type Sent =
   | { mode: "sent"; reference: string }
