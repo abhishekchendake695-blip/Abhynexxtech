@@ -18,7 +18,7 @@ const seoFiles = (site: string, verify: string): Plugin => {
     },
     generateBundle() {
       const paths = ["", "/about", "/team", "/services", "/portfolio", "/pricing", "/estimate", "/contact", "/faq", "/quote", "/privacy", "/terms",
-        "/blog", ...services.map((s) => `/services/${s.slug}`), ...portfolio.map((p) => `/portfolio/${p.slug}`),
+        "/blog", ...team.map((m) => `/team/${m.slug}`), ...services.map((s) => `/services/${s.slug}`), ...portfolio.map((p) => `/portfolio/${p.slug}`),
         ...places.map((p) => `/solapur/${p.slug}`), ...posts.map((p) => `/blog/${p.slug}`)];
       const day = new Date().toISOString().slice(0, 10);
       if (site) {
@@ -66,7 +66,8 @@ const prerender = (site: string): Plugin => {
         add("estimate", "Software Cost Calculator | Abhynex Tech", "Pick a service and add-ons to get an instant price range and timeline for your project.", "Software cost calculator", "<p>Choose a service and add-ons such as an admin panel, payments or AI features to see an estimated price range and number of weeks.</p>" + services.map((s) => `<p>${esc(s.name)}: from ${money(s.starting_price)}</p>`).join(""));
         add("faq", "FAQ: Timelines, Pricing and Ownership | Abhynex Tech", "Answers about project timelines, pricing, code ownership, support and how Abhynex works with clients.", "Frequently asked questions", faqHtml);
         add("about", "About Us | Abhynex Tech", "Abhynex is a small software engineering studio with senior engineers only. Fixed scope, written estimates and code that stays in your name.", "About Abhynex", "<p>Abhynex Tech (also written Abhynexx Tech) is a software studio based in Solapur, Maharashtra. We work with clients across Maharashtra and India with fixed scope, written estimates and code that stays in your name.</p>" + procHtml);
-        add("team", "Our Team | Abhynex Tech", "Meet the people behind Abhynex Tech in Solapur: skills, projects, education and certifications.", "The people behind Abhynex Tech", team.map((m) => `<h2>${esc(m.name)}, ${esc(m.role)}</h2><p>${esc(m.summary)}</p>` + m.sections.map((s) => `<h3>${esc(s.title)}</h3>${list(s.items)}`).join("")).join(""));
+        add("team", "Our Team | Abhynex Tech", "Meet the people behind Abhynex Tech in Solapur: skills, projects, education and certifications.", "The people behind Abhynex Tech", team.map((m) => `<h2><a href="${base}team/${m.slug}">${esc(m.name)}</a>, ${esc(m.role)}</h2><p>${esc(m.summary)}</p>`).join(""));
+        team.forEach((m) => add(`team/${m.slug}`, `${m.name} | Abhynex Tech`, m.summary, m.name, `<p>${esc(m.role)}, ${esc(m.place)}</p><p>${esc(m.summary)}</p><h2>Skills</h2>` + m.skills.map((g) => `<h3>${esc(g.group)}</h3>${list(g.items)}`).join("") + m.sections.map((s) => `<h2>${esc(s.title)}</h2>${list(s.items)}`).join("")));
         add("contact", "Contact Us | Abhynex Tech", "Tell us about your project or ask a question first. Message Abhynex on WhatsApp or email and get a reply within one business day.", "Contact Abhynex", "<p>Abhynex, Solapur, Maharashtra, India. WhatsApp: +91 90116 96092. Email: abhishekchendake23@gmail.com. We reply within one business day.</p>");
         add("blog", "Blog | Abhynex Tech", "Plain-language guides on website and app costs, and how we build software, from Abhynex in Solapur.", "Blog", posts.map((p) => `<h3><a href="${base}blog/${p.slug}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p>`).join(""));
         posts.forEach((p) => add(`blog/${p.slug}`, `${p.title} | Abhynex Tech`, p.description, p.title,
