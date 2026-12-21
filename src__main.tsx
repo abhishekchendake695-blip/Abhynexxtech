@@ -16,6 +16,7 @@ const Home = mk("Home"), About = mk("About"), ServicesPage = mk("ServicesPage"),
 const Quote = lazy(() => import("./pages/Quote"));
 const Estimate = lazy(() => import("./pages/Estimate"));
 const LocalPage = lazy(() => import("./pages/Local").then((m) => ({ default: m.LocalPage })));
+const Team = lazy(() => import("./pages/Team").then((m) => ({ default: m.Team })));
 const BlogIndex = lazy(() => import("./pages/Local").then((m) => ({ default: m.BlogIndex })));
 const BlogPost = lazy(() => import("./pages/Local").then((m) => ({ default: m.BlogPost })));
 
@@ -40,6 +41,7 @@ createRoot(document.getElementById("root")!).render(
               <Route path="quote" element={<Quote />} />
               <Route path="estimate" element={<Estimate />} />
               <Route path="solapur/:slug" element={<LocalPage />} />
+              <Route path="team" element={<Team />} />
               <Route path="blog" element={<BlogIndex />} />
               <Route path="blog/:slug" element={<BlogPost />} />
               <Route path="*" element={<NotFound />} />

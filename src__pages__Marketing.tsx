@@ -183,7 +183,7 @@ export const Faq = () => (<><Seo title="FAQ: Timelines, Pricing and Ownership" d
 
 export const About = () => (<><Seo title="About Us" description="Abhynex is a small software engineering studio with senior engineers only. Fixed scope, written estimates and code that stays in your name." />
   <Hero title="A small studio with senior engineers only" intro="Abhynex Tech (also written Abhynexx Tech) is a software engineering studio based in Solapur, Maharashtra. We build production-grade websites, AI products, Android apps and business systems for clients in India and worldwide." />
-  <Page><div className="grid gap-5 md:grid-cols-3">{[["Written scope", "Every project starts with a written scope and a fixed price band."], ["Milestone billing", "You pay for delivered milestones, each confirmed in writing."], ["You own it", "Code, repository and database are handed over in your name."]].map(([a, b]) => <div key={a} className="card"><h2 className="font-semibold">{a}</h2><p className="mt-1 text-sm muted">{b}</p></div>)}</div></Page><NextStep /></>);
+  <Page><div className="grid gap-5 md:grid-cols-3">{[["Written scope", "Every project starts with a written scope and a fixed price band."], ["Milestone billing", "You pay for delivered milestones, each confirmed in writing."], ["You own it", "Code, repository and database are handed over in your name."]].map(([a, b]) => <div key={a} className="card"><h2 className="font-semibold">{a}</h2><p className="mt-1 text-sm muted">{b}</p></div>)}</div><div className="mt-8"><LinkButton to="/team" variant="primary">Meet the team</LinkButton></div></Page><NextStep /></>);
 
 export function Contact() {
   const toast = useToast();
