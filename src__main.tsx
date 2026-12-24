@@ -16,6 +16,8 @@ const Home = mk("Home"), About = mk("About"), ServicesPage = mk("ServicesPage"),
 const Quote = lazy(() => import("./pages/Quote"));
 const Estimate = lazy(() => import("./pages/Estimate"));
 const LocalPage = lazy(() => import("./pages/Local").then((m) => ({ default: m.LocalPage })));
+const IndustryPage = lazy(() => import("./pages/Industry").then((m) => ({ default: m.IndustryPage })));
+const FindPackage = lazy(() => import("./pages/Industry"));
 const Team = lazy(() => import("./pages/Team").then((m) => ({ default: m.Team })));
 const TeamMember = lazy(() => import("./pages/Team").then((m) => ({ default: m.TeamMember })));
 const BlogIndex = lazy(() => import("./pages/Local").then((m) => ({ default: m.BlogIndex })));
@@ -42,6 +44,8 @@ createRoot(document.getElementById("root")!).render(
               <Route path="quote" element={<Quote />} />
               <Route path="estimate" element={<Estimate />} />
               <Route path="solapur/:slug" element={<LocalPage />} />
+              <Route path="for/:slug" element={<IndustryPage />} />
+              <Route path="find-package" element={<FindPackage />} />
               <Route path="team" element={<Team />} />
               <Route path="team/:slug" element={<TeamMember />} />
               <Route path="blog" element={<BlogIndex />} />

@@ -5,6 +5,7 @@ import autoprefixer from "autoprefixer";
 import { team } from "./src/data/team";
 import { portfolio, services, plans, faqs, process as steps, stack } from "./src/data/content";
 import { places, posts } from "./src/data/seo";
+import { industries } from "./src/data/industries";
 
 /** Fills the site address into index.html and emits sitemap.xml and robots.txt into dist/. */
 const seoFiles = (site: string, verify: string): Plugin => {
@@ -17,9 +18,9 @@ const seoFiles = (site: string, verify: string): Plugin => {
         .replace("<!--GSC-->", verify ? `<meta name="google-site-verification" content="${verify}" />` : "");
     },
     generateBundle() {
-      const paths = ["", "/about", "/team", "/services", "/portfolio", "/pricing", "/estimate", "/contact", "/faq", "/quote", "/privacy", "/terms",
+      const paths = ["", "/about", "/team", "/services", "/portfolio", "/pricing", "/estimate", "/find-package", "/contact", "/faq", "/quote", "/privacy", "/terms",
         "/blog", ...team.map((m) => `/team/${m.slug}`), ...services.map((s) => `/services/${s.slug}`), ...portfolio.map((p) => `/portfolio/${p.slug}`),
-        ...places.map((p) => `/solapur/${p.slug}`), ...posts.map((p) => `/blog/${p.slug}`)];
+        ...places.map((p) => `/solapur/${p.slug}`), ...industries.map((p) => `/for/${p.slug}`), ...posts.map((p) => `/blog/${p.slug}`)];
       const day = new Date().toISOString().slice(0, 10);
       if (site) {
         const urls = paths.map((p) => `  <url><loc>${site}${p}</loc><lastmod>${day}</lastmod></url>`).join("\n");
@@ -68,12 +69,17 @@ const prerender = (site: string): Plugin => {
         add("about", "About Us | Abhynex Tech", "Abhynex is a small software engineering studio with senior engineers only. Fixed scope, written estimates and code that stays in your name.", "About Abhynex", "<p>Abhynex Tech (also written Abhynexx Tech) is a software studio based in Solapur, Maharashtra. We work with clients across Maharashtra and India with fixed scope, written estimates and code that stays in your name.</p>" + procHtml);
         add("team", "Our Team | Abhynex Tech", "Meet the people behind Abhynex Tech in Solapur: skills, projects, education and certifications.", "The people behind Abhynex Tech", team.map((m) => `<h2><a href="${base}team/${m.slug}">${esc(m.name)}</a>, ${esc(m.role)}</h2><p>${esc(m.summary)}</p>`).join(""));
         team.forEach((m) => add(`team/${m.slug}`, `${m.name} | Abhynex Tech`, m.summary, m.name, `<p>${esc(m.role)}, ${esc(m.place)}</p><p>${esc(m.summary)}</p><h2>Skills</h2>` + m.skills.map((g) => `<h3>${esc(g.group)}</h3>${list(g.items)}`).join("") + m.sections.map((s) => `<h2>${esc(s.title)}</h2>${list(s.items)}`).join("")));
-        add("contact", "Contact Us | Abhynex Tech", "Tell us about your project or ask a question first. Message Abhynex on WhatsApp or email and get a reply within one business day.", "Contact Abhynex", "<p>Abhynex, Solapur, Maharashtra, India. WhatsApp: +91 90116 96092. Email: abhishekchendake23@gmail.com. We reply within one business day.</p>");
+        add("contact", "Contact Us | Abhynex Tech", "Tell us about your project or ask a question first. Message Abhynex on WhatsApp or email and get a reply within one business day.", "Contact Abhynex", "<p>Abhynex, Solapur, Maharashtra, India. WhatsApp: +91 96236 16575. Email: abhishekchendake23@gmail.com. We reply within one business day.</p>");
         add("blog", "Blog | Abhynex Tech", "Plain-language guides on website and app costs, and how we build software, from Abhynex in Solapur.", "Blog", posts.map((p) => `<h3><a href="${base}blog/${p.slug}">${esc(p.title)}</a></h3><p>${esc(p.description)}</p>`).join(""));
         posts.forEach((p) => add(`blog/${p.slug}`, `${p.title} | Abhynex Tech`, p.description, p.title,
           p.body.map((b: any) => ("h" in b ? `<h2>${esc(b.h)}</h2>` : "p" in b ? `<p>${esc(b.p)}</p>` : list(b.ul))).join("")));
         places.forEach((p) => add(`solapur/${p.slug}`, `${p.title} | Abhynex Tech`, p.description, p.h1,
           `<p>${esc(p.intro)}</p>${list(p.points)}<h2>Questions</h2>${p.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`));
+
+        industries.forEach((p) => add(`for/${p.slug}`, `${p.title} | Abhynex Tech`, p.description, p.h1,
+          `<p>${esc(p.intro)}</p><h2>Problems we solve</h2>${list(p.problems)}<h2>What you get</h2>${list(p.offers)}<h2>Questions</h2>${p.faq.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}`));
+        add("find-package", "Find Your Package | Abhynex Tech", "Answer four short questions and get a suggested package and starting price for your website, Android app, AI tool or business software.", "Find the right package for your business",
+          `<p>Four short questions about your business, what you need, your budget and timing. You get a suggested service and a starting price.</p>${list(industries.map((p) => p.name))}`);
 
         for (const pg of pages) {
           let html = tpl;

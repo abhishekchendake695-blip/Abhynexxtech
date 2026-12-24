@@ -7,7 +7,7 @@ import { services } from "../../data/content";
 import { places } from "../../data/seo";
 import { LinkButton, SITE_EMAIL, ServiceGlyph, WHATSAPP, cx } from "../ui";
 
-const NAV = [["/", "Home"], ["/services", "Services"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/blog", "Blog"], ["/about", "About"], ["/team", "Team"], ["/contact", "Contact"]] as const;
+const NAV = [["/", "Home"], ["/services", "Services"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/find-package", "Find your package"], ["/blog", "Blog"], ["/about", "About"], ["/team", "Team"], ["/contact", "Contact"]] as const;
 
 /** Abhynex mark: an "A" made of two halves that part and close again, with an arc that circles it without stopping. */
 function LogoMark({ size = 36, className }: { size?: number; className?: string }) {
@@ -156,7 +156,7 @@ export default function Layout() {
           <FooterCol title="Company" links={[["/about", "About us"], ["/team", "Our team"], ["/portfolio", "Portfolio"], ["/pricing", "Pricing"], ["/blog", "Blog"], ["/contact", "Contact"], ["/faq", "FAQ"]]} />
           <FooterCol title="In Solapur" links={places.map((p) => [`/solapur/${p.slug}`, p.title] as [string, string])} />
           <FooterCol title="Services" links={services.map((s) => [`/services/${s.slug}`, s.name] as [string, string])} />
-          <FooterCol title="More" links={[["/privacy", "Privacy policy"], ["/terms", "Terms & conditions"], ["/quote", "Get a free quote"]]} />
+          <FooterCol title="More" links={[["/for/clinics", "For clinics"], ["/for/coaching-classes", "For coaching classes"], ["/for/shops", "For shops"], ["/for/schools", "For schools"], ["/privacy", "Privacy policy"], ["/terms", "Terms & conditions"], ["/quote", "Get a free quote"]]} />
         </div>
         <p className="container-x mt-8 border-t border-slate-200 pt-5 text-xs muted dark:border-slate-800">© {new Date().getFullYear()} Abhynex. All rights reserved.</p>
       </footer>
